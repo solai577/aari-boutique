@@ -7,3 +7,9 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Vercel local config
+.vercel
+
+# Backups
+*.backup.css

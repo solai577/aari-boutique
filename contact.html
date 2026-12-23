@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Get in touch with our premium Aari Work Boutique in Kamuthi. Contact details, WhatsApp chat, and location map of our Singapuliyapatti studio.">
-    <title>Contact Us | Aari Work Boutique Kamuthi</title>
+    <meta name="description" content="Get in touch with Ponnizhai Aari Work Boutique in Kamuthi. Contact details, WhatsApp chat, and location map of our Singapuliyapatti studio.">
+    <title>Contact Us | Ponnizhai Aari Work Boutique Kamuthi</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <!-- Font Awesome CDN -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Main Style CSS -->
@@ -13,21 +14,27 @@
     <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
+    <div class="cursor-dot" id="cdot"></div>
+    <div class="cursor-ring" id="cring"></div>
 
     <!-- Fixed Navigation Bar -->
     <nav class="navbar">
         <div class="container">
             <div class="logo">
-                <a href="index.html" class="logo-text">AARI<span>WORK</span></a>
+                <a href="index.html" class="logo-text">PONNIZHAI<span> AARI</span></a>
             </div>
             <ul class="nav-links">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="about.html">About</a></li>
-                <li><a href="course.html">Pro Course</a></li>
+                <li><a href="course.html">Master Course</a></li>
                 <li><a href="gallery.html">Gallery</a></li>
                 <li><a href="contact.html" class="active">Contact</a></li>
             </ul>
-            <button class="nav-toggle" aria-label="Toggle Navigation">
+            <div class="nav-cta">
+                <a href="tel:+918940704322" class="btn btn-secondary">Call</a>
+                <a href="https://wa.me/918940704322?text=Hi,%20I%20want%20Aari%20blouse%20details." target="_blank" rel="noopener noreferrer" class="btn btn-primary">WhatsApp</a>
+            </div>
+            <button class="nav-toggle" aria-label="Toggle Navigation" aria-expanded="false">
                 <span></span>
                 <span></span>
                 <span></span>
@@ -35,6 +42,7 @@
         </div>
     </nav>
 
+    <main>
     <!-- Page Header (Breadcrumb style) -->
     <section class="page-header">
         <div class="container">
@@ -75,7 +83,7 @@
                             <i class="fas fa-envelope"></i>
                             <div>
                                 <h4>Email Enquiry</h4>
-                                <p><a href="mailto:info@aariboutiquekamuthi.com">info@aariboutiquekamuthi.com</a></p>
+                                <p><a href="mailto:ponnizhaiaari@gmail.com">ponnizhaiaari@gmail.com</a></p>
                             </div>
                         </div>
 
@@ -103,7 +111,23 @@
                         </div>
 
                         <div class="form-group">
-                            <label for="formMessage" class="form-label">Your Requirement / Design details</label>
+                            <label for="formWorkType" class="form-label">Enquiry Type</label>
+                            <select id="formWorkType" class="form-control">
+                                <option value="Bridal Aari Blouse">Bridal Aari Blouse</option>
+                                <option value="Simple / Border Blouse">Simple / Border Blouse</option>
+                                <option value="Custom Name / Net Cutwork">Custom Name / Net Cutwork</option>
+                                <option value="Master Aari Course (₹2,000/Month)">Master Aari Course (₹2,000/Month)</option>
+                                <option value="Other Custom Order">Other Custom Order</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="formEventDate" class="form-label">Design Code / Function Date (Optional)</label>
+                            <input type="text" id="formEventDate" class="form-control" placeholder="e.g. PA-12, Wedding on 15th Nov, Stitching needed">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="formMessage" class="form-label">Your Requirement / Design Details</label>
                             <textarea id="formMessage" class="form-control" placeholder="Describe the design type (e.g. Bridal Back Neck, simple beads, etc.)"></textarea>
                         </div>
 
@@ -121,7 +145,8 @@
         <div class="container">
             <div style="border-radius: 16px; overflow: hidden; border: 1px solid var(--gold-border); box-shadow: 0 10px 30px rgba(0,0,0,0.5); background-color: var(--card-bg); height: 400px; position: relative;">
                 <!-- real google maps iframe centered on Kamuthi, Singapuliyapatti -->
-                <iframe src="https://maps.google.com/maps?q=Kamuthi,Singapuliyapatti,Tamil%20Nadu&t=&z=14&ie=UTF8&iwloc=&output=embed" 
+                <iframe title="Boutique location map in Singapuliyapatti, Kamuthi"
+                        src="https://maps.google.com/maps?q=Kamuthi,Singapuliyapatti,Tamil%20Nadu&t=&z=14&ie=UTF8&iwloc=&output=embed" 
                         width="100%" 
                         height="100%" 
                         style="border:0; filter: grayscale(1) invert(0.9) contrast(1.2);" 
@@ -132,6 +157,7 @@
             </div>
         </div>
     </section>
+    </main>
 
     <!-- Footer -->
     <footer class="footer">
@@ -139,13 +165,11 @@
             <div class="footer-grid">
                 <div class="footer-col">
                     <div class="footer-logo">
-                        <a href="index.html" class="footer-logo-text">AARI<span>WORK</span></a>
+                        <a href="index.html" class="footer-logo-text">PONNIZHAI<span> AARI</span></a>
                     </div>
-                    <p class="footer-desc">Premium handcrafted Aari and Maggam embroidery blouse designs in Kamuthi. Making every bride look spectacular on her special day.</p>
+                    <p class="footer-desc">Ponnizhai Aari Work Boutique — handcrafted Aari and Maggam embroidery blouse designs in Kamuthi. Making every bride look spectacular on her special day.</p>
                     <div class="footer-socials">
-                        <a href="#" class="social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                        <a href="#" class="social-icon" aria-label="Pinterest"><i class="fab fa-pinterest"></i></a>
+                        <a href="https://www.instagram.com/ponnizhai_ari_blouse/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
                     </div>
                 </div>
 
@@ -154,7 +178,7 @@
                     <ul class="footer-links">
                         <li><a href="index.html">Home</a></li>
                         <li><a href="about.html">About Us</a></li>
-                        <li><a href="course.html">Pro Course</a></li>
+                        <li><a href="course.html">Master Course</a></li>
                         <li><a href="gallery.html">Design Gallery</a></li>
                         <li><a href="contact.html">Contact Us</a></li>
                     </ul>
@@ -169,18 +193,18 @@
                         </div>
                         <div class="footer-contact-item">
                             <i class="fas fa-phone-alt"></i>
-                            <span>+91 89407 04322</span>
+                            <a href="tel:+918940704322">+91 89407 04322</a>
                         </div>
                         <div class="footer-contact-item">
                             <i class="fas fa-envelope"></i>
-                            <span>info@aariboutiquekamuthi.com</span>
+                            <a href="mailto:ponnizhaiaari@gmail.com">ponnizhaiaari@gmail.com</a>
                         </div>
                     </div>
                 </div>
             </div>
 
             <div class="footer-bottom">
-                <p>&copy; 2026 Aari Work Boutique, Kamuthi. All rights reserved. Handcrafted with love.</p>
+                <p>&copy; 2026 Ponnizhai Aari Work Boutique, Kamuthi. All rights reserved. Handcrafted with love.</p>
             </div>
         </div>
     </footer>
@@ -190,7 +214,7 @@
         <a href="tel:+918940704322" class="floating-btn floating-call" aria-label="Call Now">
             <i class="fas fa-phone-alt"></i>
         </a>
-        <a href="https://wa.me/918940704322" target="_blank" class="floating-btn floating-whatsapp" aria-label="WhatsApp Us">
+        <a href="https://wa.me/918940704322" target="_blank" rel="noopener noreferrer" class="floating-btn floating-whatsapp" aria-label="WhatsApp Us">
             <i class="fab fa-whatsapp"></i>
         </a>
     </div>

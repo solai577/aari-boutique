@@ -14,45 +14,40 @@ function initGalleryFilters() {
 
     filterButtons.forEach(btn => {
         btn.addEventListener('click', () => {
-            // Remove active class from all buttons
             filterButtons.forEach(b => b.classList.remove('active'));
-            // Add active class to current button
             btn.classList.add('active');
 
             const filterValue = btn.getAttribute('data-filter');
 
             galleryCards.forEach(card => {
                 const category = card.getAttribute('data-category');
-                
-                // Reset card displays
-                card.style.display = 'block';
-                
-                if (filterValue === 'all') {
-                    card.style.opacity = '1';
-                    card.style.transform = 'scale(1)';
-                } else if (category === filterValue) {
-                    card.style.opacity = '1';
-                    card.style.transform = 'scale(1)';
+                const matches = filterValue === 'all' || category === filterValue;
+
+                if (card._hideTimer) {
+                    clearTimeout(card._hideTimer);
+                    card._hideTimer = null;
+                }
+
+                if (matches) {
+                    card.classList.remove('is-hidden', 'is-fading-out');
+                    card.classList.add('active');
                 } else {
-                    card.style.opacity = '0';
-                    card.style.transform = 'scale(0.8)';
-                    // Use a timeout to display none after fade-out transition
-                    setTimeout(() => {
-                        if (btn.classList.contains('active') && btn.getAttribute('data-filter') !== 'all' && card.getAttribute('data-category') !== btn.getAttribute('data-filter')) {
-                            card.style.display = 'none';
-                        }
-                    }, 300);
+                    card.classList.add('is-fading-out');
+                    card._hideTimer = setTimeout(() => {
+                        card.classList.add('is-hidden');
+                        card._hideTimer = null;
+                    }, 260);
                 }
             });
         });
     });
 }
 
-// 2. Lightbox Popup
+// 2. Lightbox Popup with Prev/Next navigation
 function initLightbox() {
-    const galleryCards = document.querySelectorAll('.gallery-card');
+    const galleryCards = Array.from(document.querySelectorAll('.gallery-card'));
     const lightbox = document.getElementById('lightbox');
-    
+
     if (galleryCards.length === 0 || !lightbox) return;
 
     const lightboxImg = lightbox.querySelector('.lightbox-media img');
@@ -60,63 +55,101 @@ function initLightbox() {
     const lightboxTitle = lightbox.querySelector('.lightbox-title');
     const lightboxDesc = lightbox.querySelector('.lightbox-desc');
     const lightboxClose = lightbox.querySelector('.lightbox-close');
+    const prevBtn = lightbox.querySelector('.lightbox-prev');
+    const nextBtn = lightbox.querySelector('.lightbox-next');
     const enquiryBtn = lightbox.querySelector('.btn-whatsapp');
+    let lastFocusedCard = null;
+    let activeCard = null;
 
-    // Open Lightbox
+    const getVisibleCards = () => galleryCards.filter(card => !card.classList.contains('is-hidden'));
+
+    const renderCard = (card) => {
+        const imgSrc = card.getAttribute('data-img');
+        const code = card.getAttribute('data-code');
+        const category = card.getAttribute('data-category');
+        const title = card.getAttribute('data-title');
+        const desc = card.getAttribute('data-desc');
+
+        if (!imgSrc || !lightboxImg) return;
+
+        activeCard = card;
+        lightboxImg.src = imgSrc;
+        lightboxImg.alt = title || 'Aari Design';
+
+        if (lightboxCategory) {
+            lightboxCategory.textContent = code ? `${code} · ${category || 'Design'}` : (category || 'Design');
+        }
+        if (lightboxTitle) lightboxTitle.textContent = title || 'Exclusive Aari Embroidery';
+        if (lightboxDesc) lightboxDesc.textContent = desc || 'Intricately handcrafted embroidery blouse design using the finest threads, beads, and materials.';
+
+        if (enquiryBtn) {
+            const whatsappNumber = '918940704322';
+            const label = code ? `${code} (${title || 'Aari Blouse'})` : `"${title || 'Aari Blouse'}"`;
+            const customMessage = encodeURIComponent(
+                `Hello Ponnizhai Aari Boutique, I am enquiring about Design ${label} [Category: ${category || 'Embroidery'}]. Please share pricing and delivery timeframe.`
+            );
+            enquiryBtn.href = `https://wa.me/${whatsappNumber}?text=${customMessage}`;
+            enquiryBtn.setAttribute('rel', 'noopener noreferrer');
+        }
+    };
+
+    const openCard = (card) => {
+        lastFocusedCard = card;
+        renderCard(card);
+        lightbox.classList.add('active');
+        document.body.style.overflow = 'hidden';
+        if (lightboxClose) lightboxClose.focus();
+    };
+
+    const stepCard = (delta) => {
+        const visible = getVisibleCards();
+        if (visible.length === 0) return;
+        const idx = visible.indexOf(activeCard);
+        const nextIdx = idx === -1 ? 0 : (idx + delta + visible.length) % visible.length;
+        renderCard(visible[nextIdx]);
+    };
+
     galleryCards.forEach(card => {
-        card.addEventListener('click', () => {
-            const imgSrc = card.getAttribute('data-img');
-            const category = card.getAttribute('data-category');
-            const title = card.getAttribute('data-title');
-            const desc = card.getAttribute('data-desc');
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('role', 'button');
 
-            if (!imgSrc) return;
-
-            // Set media
-            lightboxImg.src = imgSrc;
-            lightboxImg.alt = title || 'Aari Design';
-            
-            // Set details
-            if (lightboxCategory) lightboxCategory.textContent = category || 'Design';
-            if (lightboxTitle) lightboxTitle.textContent = title || 'Exclusive Aari Embroidery';
-            if (lightboxDesc) lightboxDesc.textContent = desc || 'Intricately handcrafted embroidery blouse design using the finest threads, beads, and materials.';
-
-            // Pre-fill WhatsApp link with design details
-            if (enquiryBtn) {
-                const whatsappNumber = "918940704322"; // Kamuthi boutique contact
-                const customMessage = encodeURIComponent(
-                    `Hi, I am looking at your beautiful design: "${title || 'Aari Blouse'}" (Category: ${category || 'Embroidery'}). Please share pricing details and availability.`
-                );
-                enquiryBtn.href = `https://wa.me/${whatsappNumber}?text=${customMessage}`;
+        card.addEventListener('click', () => openCard(card));
+        card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openCard(card);
             }
-
-            // Show lightbox with animation
-            lightbox.classList.add('active');
-            document.body.style.overflow = 'hidden'; // Stop scrolling behind modal
         });
     });
 
-    // Close Lightbox function
     const closeLightbox = () => {
         lightbox.classList.remove('active');
-        document.body.style.overflow = ''; // Enable scrolling again
+        document.body.style.overflow = '';
+        activeCard = null;
+        if (lastFocusedCard) {
+            lastFocusedCard.focus();
+            lastFocusedCard = null;
+        }
     };
 
-    if (lightboxClose) {
-        lightboxClose.addEventListener('click', closeLightbox);
-    }
+    if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+    if (prevBtn) prevBtn.addEventListener('click', () => stepCard(-1));
+    if (nextBtn) nextBtn.addEventListener('click', () => stepCard(1));
 
-    // Close on clicking outside lightbox container
     lightbox.addEventListener('click', (e) => {
         if (e.target === lightbox) {
             closeLightbox();
         }
     });
 
-    // Close on Escape key press
     document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+        if (!lightbox.classList.contains('active')) return;
+        if (e.key === 'Escape') {
             closeLightbox();
+        } else if (e.key === 'ArrowLeft') {
+            stepCard(-1);
+        } else if (e.key === 'ArrowRight') {
+            stepCard(1);
         }
     });
 }

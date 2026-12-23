@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://aari-kamuthi.vercel.app/sitemap.xml

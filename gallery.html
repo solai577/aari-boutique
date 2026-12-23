@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Explore our complete catalog of premium Aari work blouse designs. High-resolution images of bridal, simple, Zardosi, and Maggam embroidery in Kamuthi.">
-    <title>Design Gallery | Aari Work Blouses in Kamuthi</title>
+    <meta name="description" content="Explore Ponnizhai Aari Work Boutique's complete catalog of custom Aari work blouse designs: bridal, simple borders, Zardosi, and Maggam embroidery in Kamuthi.">
+    <title>Design Gallery | Ponnizhai Aari Work Blouses in Kamuthi</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <!-- Font Awesome CDN -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Main Style CSS -->
@@ -13,21 +14,27 @@
     <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
+    <div class="cursor-dot" id="cdot"></div>
+    <div class="cursor-ring" id="cring"></div>
 
     <!-- Fixed Navigation Bar -->
     <nav class="navbar">
         <div class="container">
             <div class="logo">
-                <a href="index.html" class="logo-text">AARI<span>WORK</span></a>
+                <a href="index.html" class="logo-text">PONNIZHAI<span> AARI</span></a>
             </div>
             <ul class="nav-links">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="about.html">About</a></li>
-                <li><a href="course.html">Pro Course</a></li>
+                <li><a href="course.html">Master Course</a></li>
                 <li><a href="gallery.html" class="active">Gallery</a></li>
                 <li><a href="contact.html">Contact</a></li>
             </ul>
-            <button class="nav-toggle" aria-label="Toggle Navigation">
+            <div class="nav-cta">
+                <a href="tel:+918940704322" class="btn btn-secondary">Call</a>
+                <a href="https://wa.me/918940704322?text=Hi,%20I%20want%20Aari%20blouse%20details." target="_blank" rel="noopener noreferrer" class="btn btn-primary">WhatsApp</a>
+            </div>
+            <button class="nav-toggle" aria-label="Toggle Navigation" aria-expanded="false">
                 <span></span>
                 <span></span>
                 <span></span>
@@ -35,6 +42,7 @@
         </div>
     </nav>
 
+    <main>
     <!-- Page Header (Breadcrumb style) -->
     <section class="page-header">
         <div class="container">
@@ -53,205 +61,135 @@
                 <button class="filter-btn active" data-filter="all">All Designs</button>
                 <button class="filter-btn" data-filter="bridal">Bridal Aari</button>
                 <button class="filter-btn" data-filter="simple">Simple Borders</button>
-                <button class="filter-btn" data-filter="kids">Kids Collection</button>
-                <button class="filter-btn" data-filter="zardosi">Zardosi & Stones</button>
+                <button class="filter-btn" data-filter="zardosi">Zardosi &amp; Stones</button>
                 <button class="filter-btn" data-filter="maggam">Maggam Work</button>
             </div>
 
             <!-- Responsive CSS Grid -->
             <div class="gallery-grid">
-                <!-- Design (Exclusive Bridal Design 1) -->
-                <div class="gallery-card reveal" data-category="bridal" data-title="Exclusive Bridal Design 1" data-desc="Intricate gold thread, beadwork and heavy Zardosi borders." data-img="images/img_1.jpg">
-                    <img src="images/img_1.jpg" alt="Exclusive Bridal Design 1">
+                <!-- Design PA-01 -->
+                <div class="gallery-card reveal" data-code="PA-01" data-category="maggam" data-title="Custom Name Net-Back &amp; Maggam" data-desc="Handcrafted bridal blouse with raised gold Maggam scrolls, sleeve medallions, and custom name embroidery on sheer back net." data-img="images/img_4.jpg">
+                    <img src="images/img_4.jpg" alt="Magenta Custom Name Net-Back and Maggam Bridal Blouse">
                     <div class="gallery-overlay">
-                        <span class="gallery-tag">Bridal Aari</span>
-                        <h3 class="gallery-title">Exclusive Bridal Design 1</h3>
+                        <span class="gallery-tag">PA-01 · Maggam Work</span>
+                        <h3 class="gallery-title">Custom Name Net-Back</h3>
                         <div class="gallery-action">View Details <i class="fas fa-arrow-right"></i></div>
                     </div>
                 </div>
 
-                <!-- Design (Elegant Sleeve Border Design 2) -->
-                <div class="gallery-card reveal" data-category="simple" data-title="Elegant Sleeve Border Design 2" data-desc="Minimalist flower motifs and gold micro-beads." data-img="images/img_2.jpg">
-                    <img src="images/img_2.jpg" alt="Elegant Sleeve Border Design 2">
+                <!-- Design PA-02 -->
+                <div class="gallery-card reveal" data-code="PA-02" data-category="simple" data-title="Emerald Zari &amp; Pearl-Drop Border" data-desc="Vibrant emerald green silk blouse with antique bead neckline, scattered sugar-bead buttis, and rice-pearl zari cuffs." data-img="images/img_8.jpg">
+                    <img src="images/img_8.jpg" alt="Emerald Zari and Pearl-Drop Simple Blouse">
                     <div class="gallery-overlay">
-                        <span class="gallery-tag">Simple Border</span>
-                        <h3 class="gallery-title">Elegant Sleeve Border Design 2</h3>
+                        <span class="gallery-tag">PA-02 · Simple Borders</span>
+                        <h3 class="gallery-title">Emerald Pearl-Drop Border</h3>
                         <div class="gallery-action">View Details <i class="fas fa-arrow-right"></i></div>
                     </div>
                 </div>
 
-                <!-- Design (Royal Wedding Back Neck 3) -->
-                <div class="gallery-card reveal" data-category="bridal" data-title="Royal Wedding Back Neck 3" data-desc="Heavy Zardosi and stone embroidery design." data-img="images/img_3.jpg">
-                    <img src="images/img_3.jpg" alt="Royal Wedding Back Neck 3">
+                <!-- Design PA-03 -->
+                <div class="gallery-card reveal" data-code="PA-03" data-category="bridal" data-title="Scarlet Crimson Full Bridal Layout" data-desc="All-over bridal embroidery on scarlet red silk featuring scalloped neckline, leaf vines, stone clusters, and checkered gold cuffs." data-img="images/img_10.jpg">
+                    <img src="images/img_10.jpg" alt="Scarlet Crimson Full Bridal Layout">
                     <div class="gallery-overlay">
-                        <span class="gallery-tag">Bridal Aari</span>
-                        <h3 class="gallery-title">Royal Wedding Back Neck 3</h3>
+                        <span class="gallery-tag">PA-03 · Bridal Aari</span>
+                        <h3 class="gallery-title">Scarlet Bridal Layout</h3>
                         <div class="gallery-action">View Details <i class="fas fa-arrow-right"></i></div>
                     </div>
                 </div>
 
-                <!-- Design (Traditional Maggam Work 4) -->
-                <div class="gallery-card reveal" data-category="maggam" data-title="Traditional Maggam Work 4" data-desc="Handwoven peacock and floral motifs with gold beads." data-img="images/img_4.jpg">
-                    <img src="images/img_4.jpg" alt="Traditional Maggam Work 4">
+                <!-- Design PA-04 -->
+                <div class="gallery-card reveal" data-code="PA-04" data-category="maggam" data-title="Emerald Maggam Medallion Blouse" data-desc="Forest green silk blouse with concentric antique gold bead medallions, floral buttis, and magenta crystal bead drops." data-img="images/img_11.jpg">
+                    <img src="images/img_11.jpg" alt="Emerald Maggam Medallion Blouse" loading="lazy">
                     <div class="gallery-overlay">
-                        <span class="gallery-tag">Maggam Work</span>
-                        <h3 class="gallery-title">Traditional Maggam Work 4</h3>
+                        <span class="gallery-tag">PA-04 · Maggam Work</span>
+                        <h3 class="gallery-title">Emerald Maggam Medallion</h3>
                         <div class="gallery-action">View Details <i class="fas fa-arrow-right"></i></div>
                     </div>
                 </div>
 
-                <!-- Design (Grand Zardosi & Stone Design 5) -->
-                <div class="gallery-card reveal" data-category="zardosi" data-title="Grand Zardosi & Stone Design 5" data-desc="Dense gold spring wire work with luxury Kundan setting." data-img="images/img_5.jpg">
-                    <img src="images/img_5.jpg" alt="Grand Zardosi & Stone Design 5">
+                <!-- Design PA-05 -->
+                <div class="gallery-card reveal" data-code="PA-05" data-category="simple" data-title="Royal Plum Vertical Bead Border" data-desc="Rich plum brocade saree blouse accented with graduated vertical bead lines and jewel-drop latkans." data-img="images/img_12.jpg">
+                    <img src="images/img_12.jpg" alt="Royal Plum Vertical Bead Border Blouse" loading="lazy">
                     <div class="gallery-overlay">
-                        <span class="gallery-tag">Zardosi & Stones</span>
-                        <h3 class="gallery-title">Grand Zardosi & Stone Design 5</h3>
+                        <span class="gallery-tag">PA-05 · Simple Borders</span>
+                        <h3 class="gallery-title">Plum Vertical Bead Border</h3>
                         <div class="gallery-action">View Details <i class="fas fa-arrow-right"></i></div>
                     </div>
                 </div>
 
-                <!-- Design (Ethnic Kids Lehenga Blouse 6) -->
-                <div class="gallery-card reveal" data-category="kids" data-title="Ethnic Kids Lehenga Blouse 6" data-desc="Delicate and lightweight Aari threadwork for children." data-img="images/img_6.jpg">
-                    <img src="images/img_6.jpg" alt="Ethnic Kids Lehenga Blouse 6">
+                <!-- Design PA-06 -->
+                <div class="gallery-card reveal" data-code="PA-06" data-category="simple" data-title="Rani Pink Diamond-Mesh Blouse" data-desc="Clean rani pink silk blouse with diamond-grid bead sleeves, neat neckline border, and matching silk-and-bead tassels." data-img="images/img_13.jpg">
+                    <img src="images/img_13.jpg" alt="Rani Pink Diamond-Mesh Blouse" loading="lazy">
                     <div class="gallery-overlay">
-                        <span class="gallery-tag">Kids Collection</span>
-                        <h3 class="gallery-title">Ethnic Kids Lehenga Blouse 6</h3>
+                        <span class="gallery-tag">PA-06 · Simple Borders</span>
+                        <h3 class="gallery-title">Rani Pink Diamond Mesh</h3>
                         <div class="gallery-action">View Details <i class="fas fa-arrow-right"></i></div>
                     </div>
                 </div>
 
-                <!-- Design (Heavy Bridal Neckline 7) -->
-                <div class="gallery-card reveal" data-category="bridal" data-title="Heavy Bridal Neckline 7" data-desc="Extravagant gold embroidery with pearls and red beads." data-img="images/img_7.jpg">
-                    <img src="images/img_7.jpg" alt="Heavy Bridal Neckline 7">
+                <!-- Design PA-07 -->
+                <div class="gallery-card reveal" data-code="PA-07" data-category="maggam" data-title="Coral Red Pearl Chakra Maggam" data-desc="Coral red bridal blouse with round pearl chakra medallions, rice-pearl drop hangings, and gold zari cuff borders." data-img="images/img_14.jpg">
+                    <img src="images/img_14.jpg" alt="Coral Red Pearl Chakra Maggam Blouse" loading="lazy">
                     <div class="gallery-overlay">
-                        <span class="gallery-tag">Bridal Aari</span>
-                        <h3 class="gallery-title">Heavy Bridal Neckline 7</h3>
+                        <span class="gallery-tag">PA-07 · Maggam Work</span>
+                        <h3 class="gallery-title">Coral Pearl Chakra Maggam</h3>
                         <div class="gallery-action">View Details <i class="fas fa-arrow-right"></i></div>
                     </div>
                 </div>
 
-                <!-- Design (Simple Border Aari Work 8) -->
-                <div class="gallery-card reveal" data-category="simple" data-title="Simple Border Aari Work 8" data-desc="Neat neckline border design for festive saree blouses." data-img="images/img_8.jpg">
-                    <img src="images/img_8.jpg" alt="Simple Border Aari Work 8">
+                <!-- Design PA-08 -->
+                <div class="gallery-card reveal" data-code="PA-08" data-category="bridal" data-title="Forest Green Mirror &amp; Net Cutwork" data-desc="Heavy forest green bridal blouse adorned with square mirror frames, net back cutwork, scalloped sleeves, and ruby bead hangings." data-img="images/img_15.jpg">
+                    <img src="images/img_15.jpg" alt="Forest Green Mirror and Net Cutwork Bridal Blouse" loading="lazy">
                     <div class="gallery-overlay">
-                        <span class="gallery-tag">Simple Border</span>
-                        <h3 class="gallery-title">Simple Border Aari Work 8</h3>
+                        <span class="gallery-tag">PA-08 · Bridal Aari</span>
+                        <h3 class="gallery-title">Mirror &amp; Net Cutwork</h3>
                         <div class="gallery-action">View Details <i class="fas fa-arrow-right"></i></div>
                     </div>
                 </div>
 
-                <!-- Design (Royal Peacock Maggam 9) -->
-                <div class="gallery-card reveal" data-category="maggam" data-title="Royal Peacock Maggam 9" data-desc="Peacock motif design woven with metallic Zari thread." data-img="images/img_9.jpg">
-                    <img src="images/img_9.jpg" alt="Royal Peacock Maggam 9">
+                <!-- Design PA-09 -->
+                <div class="gallery-card reveal" data-code="PA-09" data-category="zardosi" data-title="Puff Sleeve Stone &amp; Pearl Drops" data-desc="Emerald silk pleated puff-sleeve design with hanging stone flower lines and double pearl-drop cuff borders." data-img="images/img_16.jpg">
+                    <img src="images/img_16.jpg" alt="Emerald Puff Sleeve Stone and Pearl Blouse" loading="lazy">
                     <div class="gallery-overlay">
-                        <span class="gallery-tag">Maggam Work</span>
-                        <h3 class="gallery-title">Royal Peacock Maggam 9</h3>
+                        <span class="gallery-tag">PA-09 · Zardosi &amp; Stones</span>
+                        <h3 class="gallery-title">Puff Sleeve Stone &amp; Pearl</h3>
                         <div class="gallery-action">View Details <i class="fas fa-arrow-right"></i></div>
                     </div>
                 </div>
 
-                <!-- Design (Kundan & Zardosi Special 10) -->
-                <div class="gallery-card reveal" data-category="zardosi" data-title="Kundan & Zardosi Special 10" data-desc="High-density bead and stone embroidery for special occasions." data-img="images/img_10.jpg">
-                    <img src="images/img_10.jpg" alt="Kundan & Zardosi Special 10">
+                <!-- Design PA-10 -->
+                <div class="gallery-card reveal" data-code="PA-10" data-category="simple" data-title="Emerald Floral &amp; Mango-Pearl Drops" data-desc="Delicate gold floral neckline sprays and pearl-framed emerald drops on rich green silk." data-img="images/img_17.jpg">
+                    <img src="images/img_17.jpg" alt="Emerald Floral and Mango-Pearl Blouse" loading="lazy">
                     <div class="gallery-overlay">
-                        <span class="gallery-tag">Zardosi & Stones</span>
-                        <h3 class="gallery-title">Kundan & Zardosi Special 10</h3>
+                        <span class="gallery-tag">PA-10 · Simple Borders</span>
+                        <h3 class="gallery-title">Emerald Floral &amp; Pearl</h3>
                         <div class="gallery-action">View Details <i class="fas fa-arrow-right"></i></div>
                     </div>
                 </div>
 
-                <!-- Design (Grand Bridal Sleeve Design 11) -->
-                <div class="gallery-card reveal" data-category="bridal" data-title="Grand Bridal Sleeve Design 11" data-desc="Full sleeve heavy gold Aari embroidery pattern." data-img="images/img_11.jpg">
-                    <img src="images/img_11.jpg" alt="Grand Bridal Sleeve Design 11">
+                <!-- Design PA-11 -->
+                <div class="gallery-card reveal" data-code="PA-11" data-category="zardosi" data-title="Rani Pink Kundan &amp; Antique Bead" data-desc="Banded antique gold beadwork, thread-locked Kundan medallions, and beaded tassels on bright magenta silk." data-img="images/img_18.jpg">
+                    <img src="images/img_18.jpg" alt="Rani Pink Kundan and Antique Bead Blouse" loading="lazy">
                     <div class="gallery-overlay">
-                        <span class="gallery-tag">Bridal Aari</span>
-                        <h3 class="gallery-title">Grand Bridal Sleeve Design 11</h3>
+                        <span class="gallery-tag">PA-11 · Zardosi &amp; Stones</span>
+                        <h3 class="gallery-title">Rani Pink Kundan &amp; Beads</h3>
                         <div class="gallery-action">View Details <i class="fas fa-arrow-right"></i></div>
                     </div>
                 </div>
 
-                <!-- Design (Kids Festive Aari Blouse 12) -->
-                <div class="gallery-card reveal" data-category="kids" data-title="Kids Festive Aari Blouse 12" data-desc="Bright and cute floral threadwork blouse." data-img="images/img_12.jpg">
-                    <img src="images/img_12.jpg" alt="Kids Festive Aari Blouse 12">
+                <!-- Design PA-12 -->
+                <div class="gallery-card reveal" data-code="PA-12" data-category="bridal" data-title="Deep Wine Antique Bead &amp; Pearl Bridal" data-desc="Royal plum-wine bridal blouse featuring pearl paisley motifs, cut-bead sleeve bands, and bridal jhumka tassels." data-img="images/img_19.jpg">
+                    <img src="images/img_19.jpg" alt="Deep Wine Antique Bead and Pearl Bridal Blouse" loading="lazy">
                     <div class="gallery-overlay">
-                        <span class="gallery-tag">Kids Collection</span>
-                        <h3 class="gallery-title">Kids Festive Aari Blouse 12</h3>
-                        <div class="gallery-action">View Details <i class="fas fa-arrow-right"></i></div>
-                    </div>
-                </div>
-
-                <!-- Design (Delicate Saree Border Work 13) -->
-                <div class="gallery-card reveal" data-category="simple" data-title="Delicate Saree Border Work 13" data-desc="Fine chain stitch and micro-bead borders." data-img="images/img_13.jpg">
-                    <img src="images/img_13.jpg" alt="Delicate Saree Border Work 13">
-                    <div class="gallery-overlay">
-                        <span class="gallery-tag">Simple Border</span>
-                        <h3 class="gallery-title">Delicate Saree Border Work 13</h3>
-                        <div class="gallery-action">View Details <i class="fas fa-arrow-right"></i></div>
-                    </div>
-                </div>
-
-                <!-- Design (Mirror & Zardosi Work 14) -->
-                <div class="gallery-card reveal" data-category="zardosi" data-title="Mirror & Zardosi Work 14" data-desc="Sparkling mirror setting with gold zardosi wire." data-img="images/img_14.jpg">
-                    <img src="images/img_14.jpg" alt="Mirror & Zardosi Work 14">
-                    <div class="gallery-overlay">
-                        <span class="gallery-tag">Zardosi & Stones</span>
-                        <h3 class="gallery-title">Mirror & Zardosi Work 14</h3>
-                        <div class="gallery-action">View Details <i class="fas fa-arrow-right"></i></div>
-                    </div>
-                </div>
-
-                <!-- Design (Maggam Frame Special 15) -->
-                <div class="gallery-card reveal" data-category="maggam" data-title="Maggam Frame Special 15" data-desc="Rich gold and pearl embellishments on silk fabric." data-img="images/img_15.jpg">
-                    <img src="images/img_15.jpg" alt="Maggam Frame Special 15">
-                    <div class="gallery-overlay">
-                        <span class="gallery-tag">Maggam Work</span>
-                        <h3 class="gallery-title">Maggam Frame Special 15</h3>
-                        <div class="gallery-action">View Details <i class="fas fa-arrow-right"></i></div>
-                    </div>
-                </div>
-
-                <!-- Design (Luxurious Red Bridal Blouse 16) -->
-                <div class="gallery-card reveal" data-category="bridal" data-title="Luxurious Red Bridal Blouse 16" data-desc="Custom hand-stitched bridal neck pattern." data-img="images/img_16.jpg">
-                    <img src="images/img_16.jpg" alt="Luxurious Red Bridal Blouse 16">
-                    <div class="gallery-overlay">
-                        <span class="gallery-tag">Bridal Aari</span>
-                        <h3 class="gallery-title">Luxurious Red Bridal Blouse 16</h3>
-                        <div class="gallery-action">View Details <i class="fas fa-arrow-right"></i></div>
-                    </div>
-                </div>
-
-                <!-- Design (Minimalist Floral Sleeve 17) -->
-                <div class="gallery-card reveal" data-category="simple" data-title="Minimalist Floral Sleeve 17" data-desc="Clean, subtle Aari work for casual silk blouses." data-img="images/img_17.jpg">
-                    <img src="images/img_17.jpg" alt="Minimalist Floral Sleeve 17">
-                    <div class="gallery-overlay">
-                        <span class="gallery-tag">Simple Border</span>
-                        <h3 class="gallery-title">Minimalist Floral Sleeve 17</h3>
-                        <div class="gallery-action">View Details <i class="fas fa-arrow-right"></i></div>
-                    </div>
-                </div>
-
-                <!-- Design (Heavy Stone Embroidery 18) -->
-                <div class="gallery-card reveal" data-category="zardosi" data-title="Heavy Stone Embroidery 18" data-desc="Precious stone and bead setting work." data-img="images/img_18.jpg">
-                    <img src="images/img_18.jpg" alt="Heavy Stone Embroidery 18">
-                    <div class="gallery-overlay">
-                        <span class="gallery-tag">Zardosi & Stones</span>
-                        <h3 class="gallery-title">Heavy Stone Embroidery 18</h3>
-                        <div class="gallery-action">View Details <i class="fas fa-arrow-right"></i></div>
-                    </div>
-                </div>
-
-                <!-- Design (Grand Reception Blouse 19) -->
-                <div class="gallery-card reveal" data-category="bridal" data-title="Grand Reception Blouse 19" data-desc="Spectacular full back neck and sleeve embroidery." data-img="images/img_19.jpg">
-                    <img src="images/img_19.jpg" alt="Grand Reception Blouse 19">
-                    <div class="gallery-overlay">
-                        <span class="gallery-tag">Bridal Aari</span>
-                        <h3 class="gallery-title">Grand Reception Blouse 19</h3>
+                        <span class="gallery-tag">PA-12 · Bridal Aari</span>
+                        <h3 class="gallery-title">Deep Wine Bridal Pearls</h3>
                         <div class="gallery-action">View Details <i class="fas fa-arrow-right"></i></div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
+    </main>
 
     <!-- Footer -->
     <footer class="footer">
@@ -259,13 +197,11 @@
             <div class="footer-grid">
                 <div class="footer-col">
                     <div class="footer-logo">
-                        <a href="index.html" class="footer-logo-text">AARI<span>WORK</span></a>
+                        <a href="index.html" class="footer-logo-text">PONNIZHAI<span> AARI</span></a>
                     </div>
-                    <p class="footer-desc">Premium handcrafted Aari and Maggam embroidery blouse designs in Kamuthi. Making every bride look spectacular on her special day.</p>
+                    <p class="footer-desc">Ponnizhai Aari Work Boutique — handcrafted Aari and Maggam embroidery blouse designs in Kamuthi. Making every bride look spectacular on her special day.</p>
                     <div class="footer-socials">
-                        <a href="#" class="social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                        <a href="#" class="social-icon" aria-label="Pinterest"><i class="fab fa-pinterest"></i></a>
+                        <a href="https://www.instagram.com/ponnizhai_ari_blouse/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
                     </div>
                 </div>
 
@@ -274,7 +210,7 @@
                     <ul class="footer-links">
                         <li><a href="index.html">Home</a></li>
                         <li><a href="about.html">About Us</a></li>
-                        <li><a href="course.html">Pro Course</a></li>
+                        <li><a href="course.html">Master Course</a></li>
                         <li><a href="gallery.html">Design Gallery</a></li>
                         <li><a href="contact.html">Contact Us</a></li>
                     </ul>
@@ -289,18 +225,18 @@
                         </div>
                         <div class="footer-contact-item">
                             <i class="fas fa-phone-alt"></i>
-                            <span>+91 89407 04322</span>
+                            <a href="tel:+918940704322">+91 89407 04322</a>
                         </div>
                         <div class="footer-contact-item">
                             <i class="fas fa-envelope"></i>
-                            <span>info@aariboutiquekamuthi.com</span>
+                            <a href="mailto:ponnizhaiaari@gmail.com">ponnizhaiaari@gmail.com</a>
                         </div>
                     </div>
                 </div>
             </div>
 
             <div class="footer-bottom">
-                <p>&copy; 2026 Aari Work Boutique, Kamuthi. All rights reserved. Handcrafted with love.</p>
+                <p>&copy; 2026 Ponnizhai Aari Work Boutique, Kamuthi. All rights reserved. Handcrafted with love.</p>
             </div>
         </div>
     </footer>
@@ -310,17 +246,19 @@
         <a href="tel:+918940704322" class="floating-btn floating-call" aria-label="Call Now">
             <i class="fas fa-phone-alt"></i>
         </a>
-        <a href="https://wa.me/918940704322" target="_blank" class="floating-btn floating-whatsapp" aria-label="WhatsApp Us">
+        <a href="https://wa.me/918940704322" target="_blank" rel="noopener noreferrer" class="floating-btn floating-whatsapp" aria-label="WhatsApp Us">
             <i class="fab fa-whatsapp"></i>
         </a>
     </div>
 
     <!-- Lightbox Popup Modal -->
-    <div id="lightbox" class="lightbox">
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Design Details">
         <button class="lightbox-close" aria-label="Close Lightbox">&times;</button>
         <div class="lightbox-content">
             <div class="lightbox-media">
+                <button class="lightbox-nav lightbox-prev" aria-label="Previous Design"><i class="fas fa-chevron-left"></i></button>
                 <img src="" alt="Aari Embroidery">
+                <button class="lightbox-nav lightbox-next" aria-label="Next Design"><i class="fas fa-chevron-right"></i></button>
             </div>
             <div class="lightbox-details">
                 <span class="lightbox-category">Bridal</span>
